@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isStaff() {
+      return request.auth != null &&
+        'rol' in request.auth.token &&
+        request.auth.token.rol in ['ADMIN', 'VENDEDOR'];
+    }
+
+    // Imágenes de productos del catálogo
+    match /productos/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() &&
+        request.resource != null &&
+        request.resource.size > 0 &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/.*');
+      allow delete: if isStaff();
+    }
+
+    // Bloqueo estricto para cualquier otra ruta
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

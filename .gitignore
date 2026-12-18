@@ -1,0 +1,40 @@
+# Dependencias
+node_modules/
+scripts/node_modules/
+functions/node_modules/
+
+# Variables de entorno y credenciales privadas (NUNCA subir a Git)
+.env
+.env.*
+!.env.example
+scripts/.env
+scripts/.env.*
+!scripts/.env.example
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+credentials/
+scripts/credentials/
+*.pem
+*.key
+
+# Volcados y exportaciones con datos reales (mantener solo eirian.sql sin datos)
+*.sql
+!eirian.sql
+*.sql.gz
+*.zip
+*.csv
+backups/
+dumps/
+scripts/data/
+
+# Firebase CLI, caché de emuladores y logs
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+auth-debug.log*
+storage-debug.log*
+ui-debug.log*
+database-debug.log*
+emulator-data/
+.runtimeconfig.json

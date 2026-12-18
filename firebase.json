@@ -1,0 +1,71 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ],
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.php",
+      "**/*.sql"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      { "source": "/index.php", "destination": "/", "type": 301 },
+      { "source": "/catalogo.php", "destination": "/catalogo", "type": 301 },
+      { "source": "/producto.php", "destination": "/producto", "type": 301 },
+      { "source": "/carrito.php", "destination": "/carrito", "type": 301 },
+      { "source": "/contacto.php", "destination": "/contacto", "type": 301 },
+      { "source": "/login.php", "destination": "/login", "type": 301 },
+      { "source": "/registro.php", "destination": "/registro", "type": 301 },
+      { "source": "/admin/panel.php", "destination": "/admin/panel", "type": 301 },
+      { "source": "/admin/productos.php", "destination": "/admin/productos", "type": 301 },
+      { "source": "/admin/pedidos.php", "destination": "/admin/pedidos", "type": 301 },
+      { "source": "/admin/clientes.php", "destination": "/admin/clientes", "type": 301 },
+      { "source": "/admin/usuarios.php", "destination": "/admin/usuarios", "type": 301 },
+      { "source": "/admin/mensajes.php", "destination": "/admin/mensajes", "type": 301 }
+    ]
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
+  }
+}
